@@ -21,3 +21,32 @@ Example 2:
 
 Input: nums = [1], k = 1
 Output: [1]
+
+class Solution {
+public:
+    vector<int> maxSlidingWindow(vector<int>& nums, int k) {
+        int n = nums.size();
+        if (k == 1) return nums;
+        int cnt = n - k + 1;
+        vector<int> res(cnt);
+        unique_ptr<int[]> suf(new int[k]);          // chỉ giữ suffix max của MỘT khối
+        const int* a = nums.data();
+        int* r = res.data();
+
+        for (int b = 0; b < cnt; b += k) {
+            // suffix max của khối [b, b+k)
+            int m = a[b + k - 1]; suf[k - 1] = m;
+            for (int j = k - 2; j >= 0; j--) { m = max(m, a[b + j]); suf[j] = m; }
+
+            r[b] = suf[0];                          // cửa sổ trùng khít với khối
+            int lim = min(k, cnt - b);
+            m = INT_MIN;
+            const int* nx = a + b + k - 1;          // nx[j] = a[b + k + j - 1]
+            for (int j = 1; j < lim; j++) {
+                m = max(m, nx[j]);                  // prefix max của khối kế tiếp, tính dần
+                r[b + j] = max(suf[j], m);
+            }
+        }
+        return res;
+    }
+};
