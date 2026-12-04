@@ -6,3 +6,28 @@ Example 1:
 Input: root = [1,3,null,null,2]
 Output: [3,1,null,null,2]
 Explanation: 3 cannot be a left child of 1 because 3 > 1. Swapping 1 and 3 makes the BST valid.
+
+class Solution {
+public:
+    void recoverTree(TreeNode* root) {
+        TreeNode* first = nullptr;
+        TreeNode* second = nullptr;
+        TreeNode* previous = nullptr;
+
+        auto inorder = [&](auto&& self, TreeNode* node) -> void {
+            if (!node) return;
+            self(self, node->left);
+
+            if (previous && previous->val > node->val) {
+                if (!first) first = previous;
+                second = node;
+            }
+            previous = node;
+
+            self(self, node->right);
+        };
+
+        inorder(inorder, root);
+        std::swap(first->val, second->val);
+    }
+};
