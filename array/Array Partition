@@ -9,3 +9,28 @@ Explanation: All possible pairings (ignoring the ordering of elements) are:
 2. (1, 3), (2, 4) -> min(1, 3) + min(2, 4) = 1 + 2 = 3
 3. (1, 2), (3, 4) -> min(1, 2) + min(3, 4) = 1 + 3 = 4
 So the maximum possible sum is 4.
+
+class Solution {
+public:
+    int arrayPairSum(vector<int>& nums) {
+        const int K = 10000;
+        int freq[2 * K + 1] = {0};
+        for (int num : nums) {
+            freq[num + K]++;
+        }
+        
+        int maxSum = 0;
+        bool isEvenIndex = true;
+        for (int val = 0; val <= 2 * K; ++val) {
+            while (freq[val] > 0) {
+                if (isEvenIndex) {
+                    maxSum += val - K;
+                }
+                isEvenIndex = !isEvenIndex;
+                freq[val]--;
+            }
+        }
+        
+        return maxSum;
+    }
+};
