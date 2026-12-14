@@ -5,6 +5,7 @@ Find the number of connected components in the graph.
 A connected component is a subgraph of a graph in which there exists a path between any two vertices, 
 and no vertex of the subgraph shares an edge with a vertex outside of the subgraph.
 
+
 Input: V=4, edges=[[0,1],[1,2]]
 Output: 2
 Explanation: Vertices {0,1,2} forms the first component and vertex 3 forms the second component.
